@@ -3,10 +3,12 @@ LOCAL_PATH:= $(call my-dir)
 FW_BINARY=aucpu_fw
 FW_EXPORT_DIR := $(PRODUCT_OUT)/vendor/lib/firmware
 
-ifeq ($(filter S905C2 S905C2L S905C2ENG S905X4 S805X2 S905Y4 S905C3 S905C3ENG S905C3NMA T963D4 T965D4 T982 T962D4 S805C3 A311D2 S805C1A S905Y5 S805X3 S905Y5ENG S905Y5R S905X5M S905X5MENG S905C5 S905C5ENG S905D5 S905X5 S928X S928XENG, $(BOARD_AML_SOC_TYPE)),)
-	LOCAL_FW := DUMMY/aucpu_fw.bin.signed
-else
+ifeq ($(shell test -d $(LOCAL_PATH)/$(BOARD_AML_SOC_TYPE) && echo OK), OK)
 	LOCAL_FW := $(BOARD_AML_SOC_TYPE)/aucpu_fw.bin.signed
+$(warning "aucpu_fw use $(BOARD_AML_SOC_TYPE) fw")
+else
+	LOCAL_FW := DUMMY/aucpu_fw.bin.signed
+$(warning "aucpu_fw use dummy, not $(BOARD_AML_SOC_TYPE) fw")
 endif
 
 include $(CLEAR_VARS)
